@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Store Listen",
+    "slug": "storelisten2",
+    "scheme": "storelisten",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "backgroundColor": "#1A3C2E"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mirzaabdullah10.storelisten",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Store Listen needs microphone access to capture and transcribe store audio.",
+        "NSSpeechRecognitionUsageDescription": "Store Listen uses speech recognition to generate transcripts."
+      }
+    },
+    "android": {
+      "package": "com.mirzaabdullah10.storelisten",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A3C2E"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Store Listen needs microphone access to capture store audio for compliance monitoring."
+        }
+      ],
+      "expo-sqlite",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Store Listen needs microphone access to capture and transcribe store audio.",
+          "speechRecognitionPermission": "Store Listen uses speech recognition to generate transcripts.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b19a5b59-75e9-4f50-8727-d5c788d14ab0"
+      }
+    }
+  }
+}
